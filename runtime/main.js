@@ -714,7 +714,7 @@
     if (window.SimpleGL) return Promise.resolve();
     if (!glPromise) glPromise = new Promise((res, rej) => {
       const s = document.createElement('script');
-      s.src = SELF_SRC ? SELF_SRC.replace(/[^/]*$/, '') + 'simplegl.js' : 'simplegl.js';
+      s.src = SELF_SRC ? SELF_SRC.replace(/[^/]*$/, '') + 'gl_module.js' : 'gl_module.js';
       s.onload = res;
       s.onerror = () => rej(new Error('Could not load simplegl.js (keep it next to script.js)'));
       document.head.appendChild(s);
