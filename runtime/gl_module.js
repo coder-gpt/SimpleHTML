@@ -1,3 +1,4 @@
+/* SimpleHTML/SimpleGL (c) 2026 WildDer. Use-only license, see LICENSE. */
 /*!
  * SimpleGL  -  WebGL2 3D engine for SimpleHTML
  * --------------------------------------------------------------
