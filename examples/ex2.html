@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<script src="runtime/main.js"></script>
+<script type="text/simple">
+set score = 0
+style
+  body { margin: 0 }
+  .hud { position: absolute; top: 12px; left: 12px; font: bold 20px sans-serif; color: white }
+
+gl width=100% height=480 controls=none gravity=-20
+  camera follow=player offset="0 6 10" smooth=5
+  sky top="#3b6fb6" bottom="#cfe6ff"
+  fog color="#cfe6ff" near=30 far=90
+  light type=dir dir="-1 -2 -1" shadow
+
+  plane size="60 60" color="#4a7" texture=checker repeat="20 20" static
+  box pos="6 1 0" size="3 2 3" color="#a86" static
+
+  sphere#player pos="0 1 0" radius=0.5 color="#4af" dynamic bounce=0.2
+  for i in 6
+    sphere.coin pos="{i*3 - 9} 1 -4" radius=0.4 color=gold trigger @hit="if (other === player) { score++; self.remove(); beep(700) }"
+  particles pos="0 0.5 -4" rate=20 color="#ff8" color2="#f40"
+
+  update
+    const s = 7
+    player.vx = (keys.d ? s : 0) - (keys.a ? s : 0)
+    player.vz = (keys.s ? s : 0) - (keys.w ? s : 0)
+    if (pressed.space && player.grounded) player.vy = 9
+
+  div.hud "Coins: {score} / 6"
+</script>
+</body>
+</html>
