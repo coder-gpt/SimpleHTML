@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<script src="runtime/main.js"></script>
+<script type="text/simple">
+set count = 0
+set name = ""
+set todos = ["Learn SimpleHTML"]
+set draft = ""
+persist todos
+
+style
+  body { font-family: sans-serif; padding: 16px }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin-bottom: 12px }
+
+h1 "Hello {name || 'stranger'}!"
+input bind="name" placeholder="Your name"
+
+.card
+  p "Clicked {count} times"
+  button @click="count++" "Add"
+  button @click="count = 0" "Reset"
+  if count >= 5
+    p "Nice, 5 or more!"
+
+.card
+  h3 "Todos ({todos.length})"
+  input bind="draft" placeholder="New todo" @keyup.enter="todos.push(draft); draft = ''"
+  for t, i in todos
+    p
+      | {t}
+      button @click="todos.splice(i, 1)" "x"
+  else
+    p "Nothing yet"
+</script>
+</body>
+</html>
